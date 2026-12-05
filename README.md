@@ -36,9 +36,11 @@ The Hotel Reservation System is a relational database project developed using My
 - COMMIT and ROLLBACK demonstrations
 
 ## Project Files
-- `01_Database_Files/` – SQL database scripts
-- `02_Project_Report/` – Project report and ER diagram
-- `03_Screenshots/` – Implementation screenshots
+
+- [Project Report (PDF)](./Hotel_Reservation_System_Report.pdf)
+- [ER Diagram](./Hotel_Reservation_ER_Diagram.png)
+- [SQL Scripts](./)
+- [All 20 Project Screenshots](./tree/main/03_Screenshots)
 
 ## SQL Implementation
 The project demonstrates 15 SQL queries, 2 views, a composite index, and transaction management.
