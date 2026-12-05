@@ -39,9 +39,8 @@ The Hotel Reservation System is a relational database project developed using My
 
 - [Project Report (PDF)](./Hotel_Reservation_System_Report.pdf)
 - [ER Diagram](./Hotel_Reservation_ER_Diagram.png)
-- [Original SQL Script](./blob/main/Hotel_Reservation_System.sql)
-- [Backup SQL Script](./blob/main/Hotel_Reservation_System_Backup.sql)
-- [Complete SQL Script](./blob/main/Hotel_Reservation_System_Complete.sql)
+- [Original SQL Script](https://github.com/sheikhhridoy2812-ship-it/Hotel-Reservation-System/blob/main/Hotel_Reservation_System.sql)
+- [Complete SQL Script](https://github.com/sheikhhridoy2812-ship-it/Hotel-Reservation-System/blob/main/Hotel_Reservation_System_Complete.sql)
 - [View All 20 Implementation Screenshots](https://github.com/sheikhhridoy2812-ship-it/Hotel-Reservation-System/tree/main/03_Screenshots)
 
 ## SQL Implementation
