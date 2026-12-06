@@ -5,7 +5,7 @@
 **Group:** Group 5
 
 ## Group Members
-1. **Md. Hridoy Hossain** — 253035
+1. **Hridoy Hossain** — 253035
 2. **Vaskor Baroi** — 253006
 3. **Mahim Billah** — 252039
 
