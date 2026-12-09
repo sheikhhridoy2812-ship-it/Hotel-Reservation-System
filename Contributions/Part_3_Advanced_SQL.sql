@@ -142,6 +142,7 @@ SELECT *
 FROM Guest
 WHERE email = 'rollback.test@example.com';
 
+
 SELECT
     rs.status_name,
     COUNT(r.reservation_id) AS total_bookings,
