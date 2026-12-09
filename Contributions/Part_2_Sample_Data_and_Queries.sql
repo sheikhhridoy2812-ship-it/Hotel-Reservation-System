@@ -99,6 +99,7 @@ VALUES
 (9, 1, '2026-12-24', 1),
 (10, 7, '2026-12-28', 3);
 
+
 SELECT
     g.guest_name,
     r.reservation_id,
@@ -116,6 +117,7 @@ INNER JOIN Reservation_Status rs
     ON r.status_id = rs.status_id
 WHERE g.guest_id = 1;
 
+
 SELECT
     rm.room_number,
     rc.category_name,
@@ -132,4 +134,4 @@ AND rm.room_id NOT IN (
     SELECT r.room_id
     FROM Reservation r
     INNER JOIN Reservation_Status rs
-        ON r.statu
+        ON r.stats
