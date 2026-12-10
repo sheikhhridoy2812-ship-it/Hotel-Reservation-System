@@ -1,4 +1,3 @@
-
 USE HotelReservationDB;
 
 INSERT INTO Guest (guest_name, email, phone, address) VALUES
@@ -98,8 +97,6 @@ VALUES
 (8, 10, '2026-12-22', 2),
 (9, 1, '2026-12-24', 1),
 (10, 7, '2026-12-28', 3);
-
-
 SELECT
     g.guest_name,
     r.reservation_id,
@@ -117,7 +114,6 @@ INNER JOIN Reservation_Status rs
     ON r.status_id = rs.status_id
 WHERE g.guest_id = 1;
 
-
 SELECT
     rm.room_number,
     rc.category_name,
@@ -134,4 +130,88 @@ AND rm.room_id NOT IN (
     SELECT r.room_id
     FROM Reservation r
     INNER JOIN Reservation_Status rs
-        ON r.stats
+        ON r.status_id = rs.status_id
+    WHERE rs.status_name IN ('Confirmed', 'Checked-In')
+    AND r.check_in_date < '2026-12-15'
+    AND r.check_out_date > '2026-12-10'
+);
+SELECT
+    g.guest_id,
+    g.guest_name,
+    g.email,
+    r.reservation_id,
+    r.check_in_date,
+    r.check_out_date
+FROM Guest g
+LEFT JOIN Reservation r
+    ON g.guest_id = r.guest_id
+ORDER BY g.guest_id;
+
+SELECT
+    rc.category_id,
+    rc.category_name,
+    rm.room_number,
+    rm.price_per_night,
+    rm.room_status
+FROM Room rm
+RIGHT JOIN Room_Category rc
+    ON rm.category_id = rc.category_id
+ORDER BY rc.category_id, rm.room_number;
+
+SELECT
+    g.guest_name,
+    r.reservation_id,
+    rm.room_number,
+    rc.category_name,
+    rs.status_name,
+    p.amount,
+    p.payment_status
+FROM Reservation r
+INNER JOIN Guest g
+    ON r.guest_id = g.guest_id
+INNER JOIN Room rm
+    ON r.room_id = rm.room_id
+INNER JOIN Room_Category rc
+    ON rm.category_id = rc.category_id
+INNER JOIN Reservation_Status rs
+    ON r.status_id = rs.status_id
+INNER JOIN Payment p
+    ON r.reservation_id = p.reservation_id
+ORDER BY r.reservation_id;
+
+INSERT INTO Guest
+(guest_name, email, phone, address)
+VALUES
+('Nabila Sultana', 'nabila@gmail.com', '01710000011', 'Banasree, Dhaka');
+
+UPDATE Guest
+SET address = 'Gulshan, Dhaka'
+WHERE email = 'nabila@gmail.com';
+
+DELETE FROM Guest
+WHERE email = 'nabila@gmail.com';
+
+SELECT
+    hs.service_name,
+    COUNT(rs.reservation_id) AS times_used,
+    SUM(rs.quantity) AS total_quantity,
+    hs.service_price,
+    SUM(hs.service_price * rs.quantity) AS total_service_value
+FROM Hotel_Service hs
+INNER JOIN Reservation_Service rs
+    ON hs.service_id = rs.service_id
+GROUP BY
+    hs.service_id,
+    hs.service_name,
+    hs.service_price
+ORDER BY total_service_value DESC;
+
+SELECT
+    rs.status_name,
+    COUNT(r.reservation_id) AS total_bookings,
+    SUM(r.number_of_guests) AS total_guests
+FROM Reservation_Status rs
+INNER JOIN Reservation r
+    ON rs.status_id = r.status_id
+GROUP BY rs.status_id, rs.status_name
+ORDER BY total_bookings DESC;
